@@ -4,6 +4,7 @@ name: Build Artifacts
 on:
   release:
     types: [created]
+  workflow_dispatch: {}
   # Branches are built once, by their pull request run, which also publishes the branch images.
   # Pushes build and publish main only; releases publish the release tag.
   push:
