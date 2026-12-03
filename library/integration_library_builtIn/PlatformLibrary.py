@@ -1520,7 +1520,7 @@ class PlatformLibrary(object):
         """
         pods = self.get_pods(namespace)
         for pod in pods:
-            if pod.status.pod_ip == pod_ip:
+            if pod.status.pod_ip == pod_ip and pod.status.phase == "Running":
                 return pod.metadata.name
         return None
 
@@ -1543,6 +1543,7 @@ class PlatformLibrary(object):
         | Delete Pod By Pod Name | streaming-platform-1-kj8sf | streaming-platform-service |
         """
         self.k8s_core_v1_client.delete_namespaced_pod(namespace=namespace, name=name, grace_period_seconds=grace_period)
+        robot_logger.info(f"Pod {name} in namespace {namespace} is removed")
 
     def delete_pod_by_pod_ip(self, pod_ip: str, namespace: str):
         """Deletes `Pod` from given namespace by ip of `pod`.
@@ -1553,6 +1554,8 @@ class PlatformLibrary(object):
         pod_name = self.look_up_pod_name_by_pod_ip(pod_ip, namespace)
         if pod_name:
             self.delete_pod_by_pod_name(pod_name, namespace)
+        else:
+            robot_logger.info(f"Pod with {pod_ip} IP is not found in namespace {namespace}")
 
     def execute_command_in_pod(
         self,
