@@ -30,7 +30,7 @@ jobs:
           echo "TAG_NAME=${branch//[^a-zA-Z0-9._-]/-}" >> "$GITHUB_ENV"
       - name: Get package IDs for delete
         id: get-ids-for-delete
-        uses: Netcracker/get-package-ids@v0.0.1
+        uses: Netcracker/get-package-ids@c449f3729452600e03bb2681cb2d4f47f88eb4c3 # v0.0.2
         with:
           component-name: ${{ matrix.component.name }}
           component-tag: ${{ env.TAG_NAME }}
